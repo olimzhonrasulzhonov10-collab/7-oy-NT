@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<head>
+    <title>Quiz with timer</title>
+</head>
+<body>
+    <h2 id="question">Savol shu yerda chiqadi</h2>
+    <p>Vaqt: <span id="timer">10</span>soniya</p>
+
+    <input type="text" id="answerInput" placeholder="Javobingizni yozing........">
+    <button id="submitBtn">Yuborish</button>
+
+    <script>
+      const question = [
+  { q: "2 + 2 =?", a: "4" },
+  { q: "Capital of Uzbekistan?", a: "Tashkent" },
+  { q: "Tag for a link?", a: "a" }
+];
+
+const questionEl = document.getElementById("question");
+const timerEl = document.getElementById("timer");
+const inputEl = document.getElementById("answerInput");
+const btnEl = document.getElementById("submitBtn");
+
+let i = 0;
+let score = 0;
+let timeLeft;
+let timerId;
+
+function showQuestion() {
+  if (i === question.length) {
+    clearInterval(timerId);
+    document.body.innerHTML = `<h2>O'yin tugadi! Natija: ${score}/${question.length}</h2>`;
+    return;
+  }
+
+  questionEl.textContent = question[i].q;
+  inputEl.value = "";
+  inputEl.focus();
+
+  timeLeft = 10;
+  timerEl.textContent = timeLeft;
+
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft === 0) {
+      i++;
+      showQuestion();
+    }
+  }, 1000);
+}
+
+btnEl.addEventListener("click", () => {
+  const answer = inputEl.value.trim();
+  if (answer.toLowerCase() === question[i].a.toLowerCase()) {
+    score++;
+  }
+  i++;
+  showQuestion();
+});
+
+showQuestion();
+
+    </script>
+</body>
